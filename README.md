@@ -39,13 +39,13 @@ The React client calls the Express REST API. Controllers validate requests and u
 
 ```mermaid
 flowchart LR
-  Browser[React + Vite dashboard] -->|HTTP / JSON| API[Express API]
-  API --> DeploymentRoutes[/api/deployments]
-  API --> IncidentRoutes[/api/incidents]
-  DeploymentRoutes --> DeploymentController[Deployment controller]
-  IncidentRoutes --> IncidentController[Incident controller]
-  DeploymentController --> DeploymentModel[Deployment model]
-  IncidentController --> IncidentModel[Incident model]
+  Browser["React + Vite dashboard"] -->|HTTP / JSON| API["Express API"]
+  API --> DeploymentRoutes["/api/deployments"]
+  API --> IncidentRoutes["/api/incidents"]
+  DeploymentRoutes --> DeploymentController["Deployment controller"]
+  IncidentRoutes --> IncidentController["Incident controller"]
+  DeploymentController --> DeploymentModel["Deployment model"]
+  IncidentController --> IncidentModel["Incident model"]
   DeploymentModel --> MongoDB[(MongoDB)]
   IncidentModel --> MongoDB
 ```
@@ -163,7 +163,6 @@ I used the Code0 VS Code extension as a development assistant to trace the appli
 
 ### Known Limitations
 
-- Only deployment and incident routes are mounted by the current Express app. Service and release controller/route modules are present in the repository but are not active API endpoints.
-- The service controller does not validate query filters, and the server does not register a dedicated `app.listen` error handler.
-- `npm test` is currently a placeholder; automated test coverage has not been added.
+- Service and release modules are scaffolded for future multi-service release grouping and intentionally left unmounted to keep the 72-hour MVP focused.
+- `npm test` runs focused automated API tests for health, request validation, and cascading incident deletion; broader integration coverage is not yet included.
 - Authentication and hosted deployment are outside this project's scope.

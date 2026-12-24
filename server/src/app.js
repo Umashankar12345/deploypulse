@@ -20,6 +20,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+// Service and release routes are scaffolded for future multi-service release grouping and intentionally left unmounted.
 app.use('/api/deployments', deploymentRoutes);
 app.use('/api/incidents', incidentRoutes);
 
