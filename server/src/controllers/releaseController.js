@@ -1,5 +1,6 @@
 const Release = require('../models/Release');
 const Service = require('../models/Service');
+const { createError } = require('../utils/requestValidation');
 
 const notFoundError = (message) => {
   const err = new Error(message);
@@ -43,6 +44,10 @@ const getReleaseById = async (req, res) => {
  * POST /api/releases
  */
 const createRelease = async (req, res) => {
+  if (!req.body || !req.body.service) {
+    throw createError('Service reference is required');
+  }
+
   const service = await Service.findById(req.body.service);
   if (!service) {
     throw notFoundError(`Service not found with id ${req.body.service}`);

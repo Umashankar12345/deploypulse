@@ -110,6 +110,9 @@ export default function App() {
   const deleteDeployment = async (id) => {
     await request(`/api/deployments/${id}`, { method: 'DELETE' });
     setDeployments((current) => current.filter((deployment) => deployment._id !== id));
+    setIncidents((current) => current.filter((incident) => (
+      (incident.deploymentId?._id || incident.deploymentId) !== id
+    )));
   };
 
   const createIncident = async (form) => {

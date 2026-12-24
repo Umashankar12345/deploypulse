@@ -1,4 +1,5 @@
 const Deployment = require('../models/Deployment');
+const Incident = require('../models/Incident');
 const { createError, requireObjectId, requireBody, requireEnum } = require('../utils/requestValidation');
 
 const environments = ['development', 'staging', 'production'];
@@ -65,6 +66,7 @@ const deleteDeployment = async (req, res) => {
   requireObjectId(req.params.id);
   const deployment = await Deployment.findByIdAndDelete(req.params.id);
   if (!deployment) throw createError('Deployment not found', 404);
+  await Incident.deleteMany({ deploymentId: deployment._id });
   res.json({ message: 'Deployment deleted' });
 };
 
